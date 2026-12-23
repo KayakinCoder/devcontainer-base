@@ -1,0 +1,46 @@
+{
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+
+  // this runs only once, during prebuild, which is a feature of GitHub Codespaces that allows you to build
+  // a container ahead of usage. for example, you could clone all repositories in advance, or install
+  // dependencies in advance, so that the container is ready to use when the user starts it (though you'd
+  // want to git pull each repo and update dependencies when the user starts the container)
+  // "onCreateCommand": "bash ${containerWorkspaceFolder}/.build/prebuild.sh",
+
+  // this runs every time the end-user starts the codespace. use postAttachCommand instead of postStartCommand 
+  // because it runs a little later after the container has been attached to. this helps ensure docker
+  // containers get up and running reliably -- if we try to spin up the docker containers too early, the machine
+  // isn't ready
+  "postAttachCommand": "bash ${containerWorkspaceFolder}/.build/init.sh",
+
+  // for docker-in-docker
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+
+  // ports that your local dev environment uses
+  // "forwardPorts": [8004, 5432],
+
+  "containerEnv": {
+    // ${containerWorkspaceFolder} is only substituted inside this file, so expose it as an env var for the scripts
+    // in .build/ (and your terminal) to use instead of hardcoding or deriving the repo path
+    "DEVCONTAINER_ROOT": "${containerWorkspaceFolder}"
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": []
+    },
+    "codespaces": {
+      // grant rw permissions to repos
+      // "repositories": {
+      //   "github-user/my-repo": {
+      //     "permissions": {
+      //       "contents": "write",
+      //       "workflows": "write"
+      //     }
+      //   },
+      //}
+    }
+  }
+}

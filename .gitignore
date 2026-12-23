@@ -1,0 +1,2 @@
+# tells each workspace whether its the first startup or not
+/.build/started.json
